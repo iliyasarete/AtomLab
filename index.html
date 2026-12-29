@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AtomLab — 3D Molecules in Your Browser</title><meta name="description" content="Explore 11 real molecules in rotating 3D — water, caffeine, aspirin, benzene and more. Real bond geometry, ball-and-stick or space-filling, drag to rotate, zoom, PNG snapshot. Zero libraries.">
+<meta property="og:title" content="AtomLab — by Ilyas Arete"><meta property="og:image" content="https://iliyasarete.github.io/AtomLab/assets/og-image.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://iliyasarete.github.io/AtomLab/assets/og-image.png">
+<link rel="stylesheet" href="style.css"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>⚛️</text></svg>"></head>
+<body>
+<header><div class="logo">⚛ Atom<span>Lab</span></div><span class="badge">Real 3D geometry · No libraries · Runs in your browser</span></header>
+<main>
+<section class="hero"><h1>Molecules.<br><em>In your hand.</em></h1>
+<p>Eleven real molecules in true 3D — drag to spin them, zoom in, switch between ball-and-stick and space-filling. Every atom, bond and molar mass is computed from real chemistry data.</p></section>
+
+<section class="app">
+ <aside class="library card">
+  <h3>🧬 Molecule library</h3>
+  <div id="molList" class="mol-list"></div>
+  <div class="legend" id="legend"></div>
+ </aside>
+
+ <div class="stage-col">
+  <div class="stage" id="stage">
+   <canvas id="molCanvas"></canvas>
+   <div class="hud">
+    <div class="hud-left"><span class="chip big" id="hudFormula">C₈H₁₀N₄O₂</span><span class="chip" id="hudName">Caffeine</span></div>
+    <span class="chip" id="hudMass">194.19 g/mol</span>
+   </div>
+   <div class="hint-overlay">🖱️ Drag to rotate · Scroll to zoom · Double-click to reset · <b>R</b> reset view</div>
+  </div>
+
+  <div class="toolbar card">
+   <div class="seg" id="modeSeg">
+    <button data-mode="ball" class="active">🔗 Ball &amp; stick</button>
+    <button data-mode="space">🌐 Space-filling</button>
+   </div>
+   <button id="spinBtn" class="ghost active">⟳ Auto-spin: on</button>
+   <button id="labelBtn" class="ghost">🏷️ Labels: off</button>
+   <button id="resetBtn" class="ghost">↺ Reset view</button>
+   <span class="zoom-group"><button id="zoomOut" class="ghost" aria-label="Zoom out">−</button><button id="zoomIn" class="ghost" aria-label="Zoom in">+</button></span>
+   <button id="snapBtn" class="ghost push">📸 Snapshot PNG</button>
+  </div>
+
+  <div class="info card">
+   <div class="info-top"><h2 id="infoName">Caffeine</h2><span class="cat" id="infoCat">Everyday</span></div>
+   <p id="infoDesc" class="desc"></p>
+   <div class="stats" id="infoStats"></div>
+   <p class="fact" id="infoFact"></p>
+  </div>
+ </div>
+</section>
+</main>
+<footer>Made by <a href="https://github.com/iliyasarete" target="_blank" rel="noopener">@iliyasarete</a> · MIT License · <a href="https://iliyasarete.github.io/" target="_blank" rel="noopener">more live projects</a></footer>
+<script src="script.js"></script>
+</body></html>
